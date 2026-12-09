@@ -2,7 +2,7 @@
   --f-ui: 'Inter Variable', Inter, system-ui, sans-serif;
   --f-read: 'Fraunces Z', Georgia, serif;
   --f-title: 'Young Serif', Georgia, serif;
-  --f-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --f-mono: 'JetBrainsMono NF', ui-monospace, Menlo, monospace;
   --f-body-var: 'SOFT' 100, 'WONK' 0, 'opsz' 12;
   --read-size: 18px;
   --read-lh: 1.7;
@@ -206,6 +206,9 @@
   --btn-fg: #20252d;
 }
 @font-face{font-family:'Young Serif';src:url('./fonts/YoungSerif-Regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Inter Variable';src:url('./fonts/Inter-latin-wght.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrainsMono NF';src:url('./fonts/JetBrainsMonoNerdFont-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrainsMono NF';src:url('./fonts/JetBrainsMonoNerdFont-Medium.woff2') format('woff2');font-weight:500 700;font-display:swap}
 @font-face{font-family:'Fraunces Z';src:url('./fonts/Fraunces-VF.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{--cat:url('./fonts/cat.png')}
 *,*::before,*::after{box-sizing:border-box}
