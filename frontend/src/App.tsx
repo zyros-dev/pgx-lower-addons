@@ -1,24 +1,19 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Banner from './components/Banner';
-import Footer from './components/Footer';
-import QueryPage from './pages/QueryPage';
-import DocsPage from './pages/DocsPage';
-import './App.css';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Nav from './components/Nav';
+import Home from './pages/Home';
+import Query from './pages/Query';
 
-function App() {
-  return (
-    <Router>
-      <div className="App">
-        <Banner />
-        <Routes>
-          <Route path="/" element={<DocsPage />} />
-          <Route path="/query" element={<QueryPage />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
-  );
-}
+const App: React.FC = () => (
+  <BrowserRouter>
+    <div className="px">
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/query" element={<Query />} />
+      </Routes>
+    </div>
+  </BrowserRouter>
+);
 
 export default App;
