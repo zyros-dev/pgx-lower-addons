@@ -45,7 +45,6 @@ const COLORS = ['#8a8f98', '#a07be0', '#6d3fd6', '#2e7a4b', '#1c5fa8', '#9c4f00'
 
 const Profile: React.FC<{ c: Comparison }> = ({ c }) => {
   const total = c.profile.reduce((a, p) => a + p.ms, 0);
-  if (total === 0) return <p className="px-empty">This build did not report a per-phase profile for the query.</p>;
   return (
     <>
       <div className="px-label">pgx-lower, {fmt(total)} ms total</div>
@@ -70,7 +69,8 @@ type Tab = 'plan' | 'ir' | 'time';
 const Tabs: React.FC<{ c: Comparison }> = ({ c }) => {
   const [tab, setTab] = useState<Tab>('plan');
   const [stage, setStage] = useState(0);
-  const tabs: [Tab, string][] = [['plan', 'Baseline plan'], ['ir', 'Compiler IR'], ['time', 'Where the time goes']];
+  const all: [Tab, string][] = [['plan', 'Baseline plan'], ['ir', 'Compiler IR'], ['time', 'Where the time goes']];
+  const tabs = all.filter(([id]) => id !== 'time' || c.profile.length > 0);
   const ir = c.irStages[Math.min(stage, c.irStages.length - 1)];
   return (
     <div className="px-tabs">
